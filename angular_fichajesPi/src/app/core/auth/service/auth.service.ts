@@ -23,7 +23,8 @@ export class AuthService {
     return this.httpClient.post<JwtDTO>(this.endPoint + "/login", loginUsuario)
   }
 
-
-
+  requestPasswordReset(numero: string): Observable<any> {
+    return this.httpClient.post(this.endPoint + '/forgot-password', { numero });
+  }
 
 }
